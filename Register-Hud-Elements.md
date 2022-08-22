@@ -1,3 +1,5 @@
+## Create Register Function:
+
 ```java
 public class RegisterHudElement {
 
@@ -7,7 +9,7 @@ public class RegisterHudElement {
     public static void registerHudElement() {
         ConfigFileHandler.readFromConfig();
         ModRegisterFunctions.registerShouldRenderModSettings("Mana", true);
-        // Hex Color
+        // Hex Color without alpha (should work with and ignore alpha but why risk it)
         ModRegisterFunctions.registerColorModSettings("Mana", 0x007FFF);
         ModRegisterFunctions.registerAlphaModSettings("Mana", 1.0f);
         ModRegisterFunctions.registerIconModSettings("Mana", true);
@@ -15,6 +17,21 @@ public class RegisterHudElement {
         ModRegisterFunctions.registerHudElementSide("Mana", true);
         ModRegisterFunctions.registerModHudElements(new ManaHudElement());
         Settings.setupHudElements();
+    }
+}
+```
+
+## Call Register Function:
+> Make sure it is in a place that will load after the initialization of mod.
+
+```java
+@Mixin(TitleScreen.class)
+public class TitleScreenMixin {
+
+    @Inject(at = @At("HEAD"), method = "init()V")
+    private void init(CallbackInfo info) {
+        /* * Best place I have found to call function to garuntee that the config is loaded before we try to access it. */
+        RegisterHudElement.registerHudElement();
     }
 }
 ```
