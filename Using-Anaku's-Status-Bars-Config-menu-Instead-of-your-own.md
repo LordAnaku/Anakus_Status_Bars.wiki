@@ -48,3 +48,5 @@
     }
 
 ```
+
+> ### For more info on config menu setup: [Cloth Config](https://shedaniel.gitbook.io/cloth-config/using-cloth-config/creating-a-config-option)
