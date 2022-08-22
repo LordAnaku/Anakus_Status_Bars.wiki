@@ -1,5 +1,3 @@
-## Register Hud Elements
-
 ```java
 public class RegisterHudElement {
 
