@@ -2,7 +2,7 @@
 > * Implement HudElements class.
 > * A boolean variable to store what side of hud the bar will render.
 > * An int for every progress bar included in your element.
-> * (optional) Custom icon for bar.
+> * (optional) Custom icon for bar (WIP to make Easier to do).
 
 ## Render Bar:
 
