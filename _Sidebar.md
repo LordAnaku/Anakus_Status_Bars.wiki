@@ -1,6 +1,6 @@
 ## Wiki
 
-> * [Home](https://github.com/LordAnaku/Anakus_Status_Bars/wiki)
+> ### [Home](https://github.com/LordAnaku/Anakus_Status_Bars/wiki)
 
 ## Add your own status bars to your mod!
 
