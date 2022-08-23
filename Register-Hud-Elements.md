@@ -7,15 +7,21 @@ public class RegisterHudElement {
     /* * Register calls must be made after readFromConfig() if you wish to use Anaku's Status Bars Mod Menu instead of your own * */
     
     public static void registerHudElement() {
+        // Reads from config file to make sure nothing is overridden.
         ConfigFileHandler.readFromConfig();
+        // Sets side bar will render on.
         ModRegisterFunctions.registerShouldRenderModSettings("Mana", true);
-        // Hex Color without alpha (should work with and ignore alpha but why risk it)
+        // Hex Color without alpha (should work with and ignore alpha but why risk it).
         ModRegisterFunctions.registerColorModSettings("Mana", 0x007FFF);
+        // Alpha of element.
         ModRegisterFunctions.registerAlphaModSettings("Mana", 1.0f);
+        // Rather or not icon will render by defalut
         ModRegisterFunctions.registerIconModSettings("Mana", true);
         // True = Left : False = Right
         ModRegisterFunctions.registerHudElementSide("Mana", true);
+        // Actally register the bar wiht above settings
         ModRegisterFunctions.registerModHudElements(new ManaHudElement());
+        // just a call to make sure bars are added to Map in time for first render.
         Settings.setupHudElements();
     }
 }
