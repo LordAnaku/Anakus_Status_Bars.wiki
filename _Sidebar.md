@@ -1,7 +1,8 @@
 > ## Wiki
 > * [Home](https://github.com/LordAnaku/Anakus_Status_Bars/wiki)
 
-> ## Add your own status bars to your mod!
+## Add your own status bars to your mod!
+
 > ### [Implement build.gradle dependencies](https://github.com/LordAnaku/Anakus_Status_Bars/wiki/Implement-Mod-Dependency-for-build.gradle)
 
 > ### [Register Hud Elements](https://github.com/LordAnaku/Anakus_Status_Bars/wiki/Register-Hud-Elements)
