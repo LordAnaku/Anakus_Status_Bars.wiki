@@ -2,16 +2,16 @@
 > * Implement HudElements class.
 > * A boolean variable to store what side of hud the bar will render.
 > * An int for every progress bar included in your element.
-> * (optional) Custom icon for bar (WIP to make Easier to do).
+> * (optional) Your own [Custom Textures](https://github.com/LordAnaku/Anakus_Status_Bars/wiki/Custom-Textures).
 
 ## Render Bar:
 
 ```java
     @Override
     public void renderBar() {
-        getManaPercent();
-        RenderHudElements.drawDefaultBar(getSide(), ASBModUtils.getPosYMod(getSide()));
-        RenderHudElements.drawProgressBar(getSide(), ASBModUtils.getPosYMod(getSide()), progress, Settings.colorSettings.get("Mana"), Settings.alphaSettings.get("Mana"));
+        getManaProgress();
+        RenderHudFunctions.drawDefaultBar(getSide(), ASBModUtils.getPosYMod(getSide()), TextureRecords.DEFAULT_BAR);
+        RenderHudFunctions.drawProgressBar(getSide(), ASBModUtils.getPosYMod(getSide()), TextureRecords.PROGRESS_BAR, progress, Settings.colorSettings.get("Mana"), Settings.alphaSettings.get("Mana"));
     }
 ```
 
@@ -20,7 +20,7 @@
 ```java
     @Override
     public void renderIcon() {
-        RenderHudElements.drawIcon(getSide(), ASBModUtils.getPosYMod(getSide()), TextureUtils.BUBBLE_ICON);
+        RenderHudFunctions.drawIcon(getSide(), ASBModUtils.getPosYMod(getSide()), RegisterHudElement.MANA_ICON, 81);
     }
 ```
 
