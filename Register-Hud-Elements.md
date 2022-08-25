@@ -9,7 +9,7 @@ public class RegisterHudElement {
     public static void registerHudElement() {
         // Reads from config file to make sure nothing is overridden.
         ConfigFileHandler.readFromConfig();
-        // Sets side bar will render on.
+        // Sets if bar should render.
         ModRegisterFunctions.registerShouldRenderModSettings("Mana", true);
         // Hex Color without alpha (should work with and ignore alpha but why risk it).
         ModRegisterFunctions.registerColorModSettings("Mana", 0x007FFF);
