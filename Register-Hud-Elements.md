@@ -1,3 +1,19 @@
+## Create HudElementType
+> ### HudElementType Arguments:
+> * Element ID.
+> * Render Boolean.
+> * Render Side Boolean. (true = left)
+> * Render Icon Boolean.
+> * Render Text Boolean. (false by default for vanilla elements)
+> * Color hex value.
+> * Alpha float value.
+
+```java
+    public static final HudElementType MANA = new HudElementType("mana", true, true, true, false, 0x007FFF, 1);
+```
+
+---
+
 ## Create Register Function:
 
 ```java
@@ -7,21 +23,14 @@ public class RegisterHudElement {
     /* * Register calls must be made after readFromConfig() if you wish to use Anaku's Status Bars Mod Menu instead of your own * */
     
     public static void registerHudElement() {
-        // Reads from config file to make sure nothing is overridden.
-        ConfigFileHandler.readFromConfig();
-        // Sets if bar should render.
-        ModRegisterFunctions.registerShouldRenderModSettings("Mana", true);
-        // Hex Color without alpha (should work with and ignore alpha but why risk it).
-        ModRegisterFunctions.registerColorModSettings("Mana", 0x007FFF);
-        // Alpha of element.
-        ModRegisterFunctions.registerAlphaModSettings("Mana", 1.0f);
-        // Rather or not icon will render by defalut
-        ModRegisterFunctions.registerIconModSettings("Mana", true);
-        // True = Left : False = Right
-        ModRegisterFunctions.registerHudElementSide("Mana", true);
-        // Actally register the bar wiht above settings
+        ModRegisterFunctions.registerShouldRenderModSettings(MANA.name(), MANA.shouldRender());
+        ModRegisterFunctions.registerIconModSettings(MANA.name(), MANA.shouldRenderIcon());
+        ModRegisterFunctions.registerTextModSettings(MANA.name(), MANA.shouldRenderText());
+        ModRegisterFunctions.registerColorModSettings(MANA.name(), MANA.color());
+        ModRegisterFunctions.registerTextColorModSettings(MANA.name(), MANA.color());
+        ModRegisterFunctions.registerAlphaModSettings(MANA.name(), MANA.alpha());
+        ModRegisterFunctions.registerHudElementSide(MANA.name(), MANA.side());
         ModRegisterFunctions.registerModHudElements(new ManaHudElement());
-        // just a call to make sure bars are added to Map in time for first render.
         Settings.setupHudElements();
     }
 }
